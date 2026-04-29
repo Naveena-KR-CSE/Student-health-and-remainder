@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Health Reminder</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    select, input {
+      padding: 8px;
+      margin: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🩺 Student Health Reminder</h1>
+
+<input type="text" id="name" placeholder="Enter your name"><br>
+
+<select id="time">
+  <option value="5000">5 sec (demo)</option>
+  <option value="30000">30 sec</option>
+  <option value="60000">1 min</option>
+</select>
+
+<p id="welcome"></p>
+
+<button onclick="startReminder('water')">Drink Water 💧</button>
+<button onclick="startReminder('break')">Take Break 🧘</button>
+
+<script>
+function startReminder(type) {
+  let name = document.getElementById("name").value;
+  let time = document.getElementById("time").value;
+
+  if (!name) {
+    alert("Enter your name!");
+    return;
+  }
+
+  document.getElementById("welcome").innerText =
+    "Welcome " + name + "! Reminder started ✅";
+
+  setInterval(() => {
+    if (type === 'water') {
+      alert(name + ", Drink water 💧");
+    } else {
+      alert(name + ", Take a break 🧘");
+    }
+  }, time);
+}
+</script>
+
+</body>
+</html>
